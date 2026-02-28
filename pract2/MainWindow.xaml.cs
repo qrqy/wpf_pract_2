@@ -24,5 +24,47 @@ namespace pract2
         {
             InitializeComponent();
         }
+
+        private void NumberClick(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            string current = CurrentText.Text;
+            if (current.Length<=15)
+            {
+                if (current == "0")
+                {
+                    CurrentText.Text = button.Content.ToString();
+                }
+                else
+                {
+                    CurrentText.Text = current + button.Content.ToString();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Число слишком велико(");
+            }
+            
+        }
+
+        private void ActionClick(object sender, RoutedEventArgs e)
+        {
+            Button button = sender as Button;
+            string current = CurrentText.Text;
+            string history = HistoryText.Text;
+            if (current!="0")
+            {
+                HistoryText.Text = current + ' ' + button.Content.ToString();
+                CurrentText.Text = "0";
+            }
+            else
+            {
+                if (history != "")
+                {
+                    string[] strings = history.Split();
+                    HistoryText.Text = strings[0] + ' ' + button.Content.ToString();
+                }
+            }
+        }
     }
 }

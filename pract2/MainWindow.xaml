@@ -28,9 +28,14 @@
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
+        <Grid>
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock Name="HistoryText" TextAlignment="Right" FontSize="50"></TextBlock>
+                <TextBlock Name="CurrentText" FontSize="80">0</TextBlock>
+            </StackPanel>
+        </Grid>
         <Grid Grid.Row="1">
             <Grid.RowDefinitions>
-                <RowDefinition></RowDefinition>
                 <RowDefinition></RowDefinition>
                 <RowDefinition></RowDefinition>
                 <RowDefinition></RowDefinition>
@@ -48,16 +53,26 @@
                     <Setter Property="Margin" Value="3"/>
                 </Style>
             </Grid.Resources>
-            <Button Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2">0</Button>
-            <Button Grid.Column="0" Grid.Row="1">7</Button>
-            <Button Grid.Column="1" Grid.Row="1">8</Button>
-            <Button Grid.Column="2" Grid.Row="1">9</Button>
-            <Button Grid.Column="0" Grid.Row="2">4</Button>
-            <Button Grid.Column="1" Grid.Row="2">5</Button>
-            <Button Grid.Column="2" Grid.Row="2">6</Button>
-            <Button Grid.Column="0" Grid.Row="3">1</Button>
-            <Button Grid.Column="1" Grid.Row="3">2</Button>
-            <Button Grid.Column="2" Grid.Row="3">3</Button>
+            <Button Click="NumberClick" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="2">0</Button>
+            <Button Click="NumberClick" Grid.Column="0" Grid.Row="1">7</Button>
+            <Button Click="NumberClick" Grid.Column="1" Grid.Row="1">8</Button>
+            <Button Click="NumberClick" Grid.Column="2" Grid.Row="1">9</Button>
+            <Button Click="NumberClick" Grid.Column="0" Grid.Row="2">4</Button>
+            <Button Click="NumberClick" Grid.Column="1" Grid.Row="2">5</Button>
+            <Button Click="NumberClick" Grid.Column="2" Grid.Row="2">6</Button>
+            <Button Click="NumberClick" Grid.Column="0" Grid.Row="3">1</Button>
+            <Button Click="NumberClick" Grid.Column="1" Grid.Row="3">2</Button>
+            <Button Click="NumberClick" Grid.Column="2" Grid.Row="3">3</Button>
+
+            <Button Click="ActionClick"  Grid.Column="0" Grid.Row="0">AC</Button>
+            <Button Click="ActionClick" Grid.Column="1" Grid.Row="0">+/-</Button>
+            <Button Click="ActionClick" Grid.Column="2" Grid.Row="0">%</Button>
+            <Button Click="ActionClick" Grid.Column="3" Grid.Row="0">/</Button>
+            <Button Click="ActionClick" Grid.Column="3" Grid.Row="1">x</Button>
+            <Button Click="ActionClick" Grid.Column="3" Grid.Row="2">-</Button>
+            <Button Click="ActionClick" Grid.Column="3" Grid.Row="3">+</Button>
+            <Button Click="ActionClick" Grid.Column="2" Grid.Row="4">.</Button>
+            <Button Grid.Column="3" Grid.Row="4">=</Button>
         </Grid>
     </Grid>
 </Window>
