@@ -8,17 +8,69 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Grid.Resources>
+            <SolidColorBrush x:Key="CoolOrange" Color="#FF6900"/>
+            <SolidColorBrush x:Key="LightGray" Color="#364153"/>
+            <SolidColorBrush x:Key="White" Color="#fff"/>
             <Style TargetType="Button" x:Key="RoundedButton">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="10,5"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="15">
-                                <ContentPresenter HorizontalAlignment="Center"
-                                      VerticalAlignment="Center"/>
-                            </Border>
+                            <Grid>
+                                <!-- Основной фон кнопки -->
+                                <Border x:Name="backgroundBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="4"
+                            SnapsToDevicePixels="True"/>
+
+                                <!-- Слой для затемнения/осветления (изначально прозрачный) -->
+                                <Border x:Name="overlayBorder"
+                            Background="Black" 
+                                    Opacity="0"
+                            CornerRadius="15"
+                            SnapsToDevicePixels="True"/>
+
+                                    <!-- Содержимое кнопки (текст, изображение и т.д.) -->
+                                    <ContentPresenter x:Name="contentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                      Margin="{TemplateBinding Padding}"
+                                      RecognizesAccessKey="True"
+                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            </Grid>
+
+                            <ControlTemplate.Triggers>
+                                <!-- При наведении: затемняем фон (чёрный слой с прозрачностью 0.2) -->
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="overlayBorder" Property="Opacity" Value="0.2"/>
+                                </Trigger>
+
+                                <!-- При нажатии: сильнее затемняем и чуть сдвигаем содержимое -->
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="overlayBorder" Property="Opacity" Value="0.4"/>
+                                    <Setter TargetName="contentPresenter" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <TranslateTransform X="1" Y="1"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+
+                                <!-- Если кнопка неактивна: снижаем общую прозрачность и/или меняем цвет текста -->
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Foreground" Value="Gray"/>
+                                    <Setter TargetName="backgroundBorder" Property="Opacity" Value="0.5"/>
+                                    <Setter TargetName="overlayBorder" Property="Opacity" Value="0.0"/>
+                                    <!-- убираем затемнение -->
+                                </Trigger>
+                            </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -29,9 +81,9 @@
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
         <Grid>
-            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
-                <TextBlock Name="HistoryText" TextAlignment="Right" FontSize="50"></TextBlock>
-                <TextBlock Name="CurrentText" FontSize="80">0</TextBlock>
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" >
+                <TextBlock Name="HistoryText" TextAlignment="Right" FontSize="50" HorizontalAlignment="Right"></TextBlock>
+                <TextBlock Name="CurrentText" FontSize="80" HorizontalAlignment="Right">0</TextBlock>
             </StackPanel>
         </Grid>
         <Grid Grid.Row="1">
@@ -64,15 +116,15 @@
             <Button Click="NumberClick" Grid.Column="1" Grid.Row="3">2</Button>
             <Button Click="NumberClick" Grid.Column="2" Grid.Row="3">3</Button>
 
-            <Button Click="ActionClick"  Grid.Column="0" Grid.Row="0">AC</Button>
-            <Button Click="ActionClick" Grid.Column="1" Grid.Row="0">+/-</Button>
-            <Button Click="ActionClick" Grid.Column="2" Grid.Row="0">%</Button>
-            <Button Click="ActionClick" Grid.Column="3" Grid.Row="0">/</Button>
-            <Button Click="ActionClick" Grid.Column="3" Grid.Row="1">x</Button>
-            <Button Click="ActionClick" Grid.Column="3" Grid.Row="2">-</Button>
-            <Button Click="ActionClick" Grid.Column="3" Grid.Row="3">+</Button>
-            <Button Click="ActionClick" Grid.Column="2" Grid.Row="4">.</Button>
-            <Button Grid.Column="3" Grid.Row="4">=</Button>
+            <Button Click="ClearClick" Style="{StaticResource RoundedButton}" Foreground="{StaticResource White}" Background="{StaticResource LightGray}"  Grid.Column="0" Grid.Row="0">AC</Button>
+            <Button Click="ActionClick" Foreground="{StaticResource White}" Background="{StaticResource LightGray}" Grid.Column="1" Grid.Row="0">+/-</Button>
+            <Button Click="ActionClick" Foreground="{StaticResource White}" Background="{StaticResource LightGray}" Grid.Column="2" Grid.Row="0">%</Button>
+            <Button Click="ActionClick" Foreground="{StaticResource White}" Background="{StaticResource CoolOrange}" Grid.Column="3" Grid.Row="0">/</Button>
+            <Button Click="ActionClick" Foreground="{StaticResource White}" Background="{StaticResource CoolOrange}" Grid.Column="3" Grid.Row="1">x</Button>
+            <Button Click="ActionClick" Foreground="{StaticResource White}" Background="{StaticResource CoolOrange}" Grid.Column="3" Grid.Row="2">-</Button>
+            <Button Click="ActionClick" Foreground="{StaticResource White}" Background="{StaticResource CoolOrange}" Grid.Column="3" Grid.Row="3">+</Button>
+            <Button Click="ActionClick"   Grid.Column="2" Grid.Row="4">.</Button>
+            <Button Grid.Column="3" Grid.Row="4" Background="{StaticResource CoolOrange}" Foreground="{StaticResource White}">=</Button>
         </Grid>
     </Grid>
 </Window>

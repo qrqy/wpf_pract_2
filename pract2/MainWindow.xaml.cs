@@ -66,5 +66,11 @@ namespace pract2
                 }
             }
         }
+
+        private void ClearClick(object sender, RoutedEventArgs e)
+        {
+            CurrentText.Text = "0";
+            HistoryText.Text = "";
+        }
     }
 }
